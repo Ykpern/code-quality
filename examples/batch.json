@@ -1,0 +1,26 @@
+[
+  {
+    "id": "baseline",
+    "scenario": {
+      "sources": {
+        "a.py": "def f(a,b,c,d,e,f):\n    try:\n        pass\n    except:\n        pass",
+        "b.py": "def good():\n    return 1",
+        "bad.py": "def broken("
+      },
+      "max_lines": 3,
+      "budget": 0
+    }
+  },
+  {
+    "id": "repeat",
+    "scenario": {
+      "sources": {
+        "a.py": "def f(a,b,c,d,e,f):\n    try:\n        pass\n    except:\n        pass",
+        "b.py": "def good():\n    return 1",
+        "bad.py": "def broken("
+      },
+      "max_lines": 3,
+      "budget": 0
+    }
+  }
+]
