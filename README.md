@@ -8,20 +8,26 @@ Quality gates are most valuable when a failure can be traced back to the rule an
 
 The source analyzer parses Python into an AST and walks functions and handlers for configured rule findings. The quality gate aggregates rule violations and syntax errors against a budget. The complexity graph adds branch-count, function length, return and call inventory; its complexity estimate is intentionally narrower than a complete control-flow graph.
 
+### Source review and complexity measurements
+
+The complexity pass examines parsed AST nodes; syntax errors are recorded separately from function-level findings.
+
 ```mermaid
 flowchart TD
-    A["Python source strings"]
-    B["Parse AST and apply rules"]
-    C["Measure function complexity"]
-    D["Quality gate findings"]
-    A --> B
-    A --> C
-    B --> D
-    C --> D
-    D --> E["CLI or local HTTP response"]
+    A["Source map"] --> B{"Next source file?"}
+    B -->|Yes| C["Parse Python AST"]
+    C --> D{"Valid syntax?"}
+    D -->|No| E["Record file and syntax-error line"]
+    E --> B
+    D -->|Yes| F["Walk function definitions"]
+    F --> G["Count branch nodes and Boolean alternatives"]
+    F --> H["Count returns, lines and direct calls"]
+    G --> I["Build function metric record"]
+    H --> I
+    I --> B
+    B -->|No| J["Rank functions by complexity and length"]
+    J --> K["Count over-budget functions"]
 ```
-
-The two branches use the same input. `complexity_graph.py` contributes its own findings to the report assembled by `quality_gate.py`, so the results can be inspected side by side.
 
 ## Getting started
 
